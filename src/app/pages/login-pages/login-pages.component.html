@@ -1,1 +1,103 @@
-<p>login-pages works!</p>
+<div class="login-container">
+    <div class="container-fluid">
+        <div class="row justify-content-center align-items-center min-vh-100">
+            <div class="col-12 col-sm-10 col-md-8 col-lg-6 col-xl-4">
+
+                <!-- Login Card -->
+                <div class="card login-card shadow-lg">
+                    <div class="card-header bg-primary text-white text-center py-4">
+                        <div class="login-logo mb-3">
+                            <i class="fas fa-user-circle fa-3x"></i>
+                        </div>
+                        <h2 class="h3 mb-0">Welcome Back</h2>
+                        <p class="mb-0 opacity-75">Sign in to your account</p>
+                    </div>
+
+                    <div class="card-body p-4 p-md-5">
+
+                        <!-- Login Form -->
+                        <form class="login-form" [formGroup]="myLoginForm" (ngSubmit)="onSubmitLoginForm()">
+
+                            <!-- Email Input -->
+                            <div class="form-group mb-4">
+                                <label for="loginEmail" class="form-label font-weight-bold text-dark">
+                                    <i class="fas fa-envelope mr-2 text-primary"></i>Email Address
+                                </label>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text bg-light border-right-0">
+                                            <i class="fas fa-at text-muted"></i>
+                                        </span>
+                                    </div>
+                                    <input type="email" class="form-control py-3 border-left-0" id="loginEmail"
+                                        placeholder="Enter your email" required autocomplete="email"
+                                        formControlName="emailId" appFocusElement>
+                                </div>
+                            </div>
+
+                            <!-- Password Input -->
+                            <div class="form-group mb-4">
+                                <div class="d-flex justify-content-between align-items-center mb-2">
+                                    <label for="loginPassword" class="form-label font-weight-bold text-dark mb-0">
+                                        <i class="fas fa-lock mr-2 text-primary"></i>Password
+                                    </label>
+                                </div>
+                                <div class="input-group">
+                                    <div class="input-group-prepend">
+                                        <span class="input-group-text bg-light border-right-0">
+                                            <i class="fas fa-lock text-muted"></i>
+                                        </span>
+                                    </div>
+                                    <input [type]="myShowPassword ? 'text':'password'"
+                                        class="form-control py-3 border-left-0" id="loginPassword"
+                                        placeholder="Enter your password" required formControlName="password"
+                                        autocomplete="current-password">
+                                    <div class="input-group-append">
+                                        <button type="button" class="btn btn-outline-secondary border-left-0" type="button"
+                                            id="togglePasswordBtn" aria-label="passwordIcon"  (click)="onShowPassword()">
+                                            <i class="fas fa-eye" id="passwordIcon"></i>
+                                        </button>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Remember Me -->
+                            <div class="form-group mb-4">
+                                <div class="custom-control custom-checkbox">
+                                    <input type="checkbox" class="custom-control-input" id="rememberMe"
+                                        formControlName="remember">
+                                    <label class="custom-control-label text-dark" for="rememberMe">
+                                        Remember me on this device
+                                    </label>
+                                </div>
+                            </div>
+
+                            <!-- Submit Button -->
+                            <div class="form-group mb-4">
+                                <button type="submit"
+                                    class="btn btn-primary btn-lg btn-block py-3 font-weight-bold shadow-sm"
+                                    id="loginBtn">
+                                    <i class="fas fa-sign-in-alt mr-2"></i>
+                                    <span id="btnText">Sign In</span>
+                                    <span class="spinner-border spinner-border-sm ml-2 d-none" id="loginSpinner"></span>
+                                </button>
+                            </div>
+                        </form>
+
+                        <!-- Register Link -->
+                        <div class="text-center mt-4 pt-3 border-top">
+                            <p class="mb-0 text-dark">
+                                Don't have an account?
+                                <a class="text-primary font-weight-bold ml-1 text-decoration-none" id="registerLink"
+                                    routerLink="/register">
+                                    Create Account
+                                </a>
+                            </p>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
