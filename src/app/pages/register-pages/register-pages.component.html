@@ -1,1 +1,202 @@
-<p>register-pages works!</p>
+<div class="register-container">
+  <div class="container-fluid">
+    <div class="row justify-content-center align-items-center min-vh-100">
+      <div class="col-12 col-sm-10 col-md-8 col-lg-8 col-xl-6">
+
+        <!-- Register Card -->
+        <div class="card register-card shadow-lg">
+          <div class="card-header bg-gradient-primary text-white text-center py-4">
+            <div class="register-logo mb-3">
+              <i class="fas fa-user-plus fa-3x"></i>
+            </div>
+            <h2 class="h3 mb-1">Create Account</h2>
+            <p class="mb-0 opacity-75">Join our community today</p>
+          </div>
+
+          <div class="card-body p-4 p-md-5">
+            <!-- Registration Form -->
+            <form id="registerForm" [formGroup]="myRegisterForm" (ngSubmit)="onRegisterSubmit()" novalidate>
+
+              <!-- Username -->
+              <div class="form-group">
+                <label>Username *</label>
+                <input type="text" class="form-control" formControlName="username" placeholder="Choose a username" appFocusElement>
+
+                <small class="text-danger"
+                  *ngIf="myRegisterForm.get('username')?.touched && myRegisterForm.get('username')?.invalid">
+                  Username is required (3–20 characters)
+                </small>
+              </div>
+
+              <!-- Email -->
+              <div class="form-group">
+                <label>Email *</label>
+                <input type="email" class="form-control" formControlName="emailId" placeholder="Enter your email">
+
+                <small class="text-danger"
+                  *ngIf="myRegisterForm.get('emailId')?.touched && myRegisterForm.get('emailId')?.invalid">
+                  Enter valid email
+                </small>
+              </div>
+
+              <!-- Contact -->
+              <div class="form-group">
+                <label>Contact *</label>
+                <input type="text" class="form-control" formControlName="contactNumber"
+                  placeholder="Enter phone number">
+
+                <small class="text-danger"
+                  *ngIf="myRegisterForm.get('contactNumber')?.touched && myRegisterForm.get('contactNumber')?.invalid">
+                  Enter valid 10-digit number
+                </small>
+              </div>
+
+              <!-- Password -->
+              <div class="form-group">
+                <label>Password *</label>
+
+                <div class="input-group">
+
+                  <!-- Password Field -->
+                  <input [type]="myShowPassword ? 'text' : 'password'" class="form-control" formControlName="password"
+                    placeholder="Create a password">
+
+                  <!-- Icon Inline -->
+                  <div class="input-group-append">
+                    <span class="input-group-text bg-white">
+                      <i class="fas fa-eye cursor-pointer" (click)="onShowPassword()">
+                      </i>
+                    </span>
+                  </div>
+
+                </div>
+
+                <!-- Error Message -->
+                <small class="text-danger"
+                  *ngIf="myRegisterForm.get('password')?.touched && myRegisterForm.get('password')?.invalid">
+                  Must contain uppercase, lowercase, number & special character
+                </small>
+              </div>
+
+
+              <!-- Gender -->
+              <div class="form-group mb-4">
+                <label class="form-label font-weight-bold text-dark">
+                  <i class="fas fa-venus-mars mr-2 text-primary"></i>Gender *
+                </label>
+
+                <div class="d-flex flex-wrap">
+
+                  <div class="custom-control custom-radio mr-4">
+                    <input type="radio" id="genderMale" class="custom-control-input" value="male"
+                      aria-label="Select Male gender" formControlName="gender">
+                    <label class="custom-control-label" for="genderMale">
+                      <i class="fas fa-male mr-1"></i>Male
+                    </label>
+                  </div>
+
+                  <div class="custom-control custom-radio mr-4">
+                    <input type="radio" id="genderFemale" class="custom-control-input" value="female"
+                      aria-label="Select Female gender" formControlName="gender">
+                    <label class="custom-control-label" for="genderFemale">
+                      <i class="fas fa-female mr-1"></i>Female
+                    </label>
+                  </div>
+
+                  <div class="custom-control custom-radio">
+                    <input type="radio" id="genderOther" class="custom-control-input" value="other"
+                      aria-label="Select Other gender" formControlName="gender">
+                    <label class="custom-control-label" for="genderOther">
+                      <i class="fas fa-user mr-1"></i>Other
+                    </label>
+                  </div>
+
+                </div>
+
+                <!-- Gender Error Message -->
+                <small class="text-danger"
+                  *ngIf="myRegisterForm.get('gender')?.touched && myRegisterForm.get('gender')?.invalid">
+                  Please select your gender.
+                </small>
+
+              </div>
+
+              <!-- DOB FIELD -->
+              <div class="form-group mb-4">
+                <label class="form-label font-weight-bold text-dark">
+                  <i class="fas fa-birthday-cake mr-2 text-primary"></i>Date of Birth
+                </label>
+
+                <div class="input-group">
+                  <input type="date" class="form-control" formControlName="dob" max="2005-12-31" title="Select your date of birth" placeholder="YYYY-MM-DD">
+
+                  <div class="input-group-append">
+                    <span class="input-group-text bg-white">
+                      <i class="fas fa-calendar-alt text-muted"></i>
+                    </span>
+                  </div>
+                </div>
+              </div>
+
+              <!-- Country -->
+              <div class="form-group">
+                <label for="countrySelect">Country *</label>
+                <select id="countrySelect" class="form-control" formControlName="country"
+                  aria-labelledby="countryLabel">
+                  <option value="">Select Country</option>
+                  @for (country of myCountryList; track $index) {
+                  <option [value]="country.name">{{country.name}}</option>
+                  }
+                </select>
+
+                <small class="text-danger"
+                  *ngIf="myRegisterForm.get('country')?.touched && myRegisterForm.get('country')?.invalid">
+                  Select a country
+                </small>
+              </div>
+
+              <!-- Terms -->
+              <div class="form-group">
+                <label>
+                  <input type="checkbox" formControlName="terms">
+                  I agree to Terms & Conditions
+                </label>
+
+                <small class="text-danger"
+                  *ngIf="myRegisterForm.get('terms')?.touched && myRegisterForm.get('terms')?.invalid">
+                  You must accept terms
+                </small>
+              </div>
+
+              <button class="btn btn-success btn-block" type="submit">
+                Create Account
+              </button>
+
+            </form>
+
+
+            <!-- Login Link -->
+            <div class="text-center mt-4 pt-3 border-top">
+              <p class="mb-0 text-dark">
+                Already have an account?
+                <a routerLink="/login" class="text-primary font-weight-bold ml-1 text-decoration-none" id="loginLink">
+                  Sign In
+                </a>
+              </p>
+            </div>
+
+          </div>
+
+          <!-- Footer -->
+          <div class="card-footer text-center py-3 bg-light">
+            <small class="text-muted">
+              <i class="fas fa-shield-alt mr-1"></i>
+              Your information is protected with 256-bit SSL encryption
+            </small>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,261 @@
+/* Reset and Base Styles */
+:host {
+  display: block;
+  width: 100%;
+  min-height: 100vh;
+}
+
+/* Main Container */
+.login-container {
+  background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important;
+  min-height: 100vh !important;
+  display: flex !important;
+  align-items: center !important;
+  padding: 20px 0 !important;
+  margin: 0 !important;
+  width: 100% !important;
+}
+
+/* Override any parent container styles */
+.login-container .container-fluid {
+  padding-right: 15px;
+  padding-left: 15px;
+  margin-right: auto;
+  margin-left: auto;
+  width: 100%;
+}
+
+/* Ensure row takes full height */
+.login-container .row {
+  min-height: 100vh !important;
+  margin-right: 0;
+  margin-left: 0;
+}
+
+/* Login Card */
+.login-card {
+  border-radius: 20px !important;
+  border: none !important;
+  overflow: hidden !important;
+  animation: slideUp 0.6s ease-out !important;
+  background-color: #ffffff !important;
+}
+
+.login-card .card-header {
+  background: linear-gradient(135deg, #4a6bff 0%, #6a11cb 100%) !important;
+  border-bottom: 3px solid rgba(255, 255, 255, 0.2) !important;
+  position: relative !important;
+  color: white !important;
+}
+
+.login-card .card-header::after {
+  content: '' !important;
+  position: absolute !important;
+  bottom: -3px !important;
+  left: 10% !important;
+  width: 80% !important;
+  height: 3px !important;
+  background: rgba(255, 255, 255, 0.3) !important;
+  border-radius: 3px !important;
+}
+
+/* Font Awesome Icons */
+.login-logo i,
+.form-label i,
+.input-group-text i,
+.btn i,
+.card-footer i,
+.alert i {
+  font-family: 'Font Awesome 5 Free' !important;
+  font-weight: 900 !important;
+}
+
+/* Ensure icons are visible */
+.fa-user-circle:before { content: "\f2bd"; }
+.fa-envelope:before { content: "\f0e0"; }
+.fa-at:before { content: "\f1fa"; }
+.fa-lock:before { content: "\f023"; }
+.fa-key:before { content: "\f084"; }
+.fa-sign-in-alt:before { content: "\f2f6"; }
+.fa-eye:before { content: "\f06e"; }
+.fa-eye-slash:before { content: "\f070"; }
+.fa-google:before { content: "\f1a0"; }
+.fa-facebook:before { content: "\f09a"; }
+.fa-shield-alt:before { content: "\f3ed"; }
+.fa-check-circle:before { content: "\f058"; }
+.fa-exclamation-circle:before { content: "\f06a"; }
+
+/* Form Styles */
+.login-form .form-control {
+  border-radius: 10px !important;
+  transition: all 0.3s ease !important;
+  font-size: 1rem !important;
+  border: 1px solid #ced4da !important;
+}
+
+.login-form .form-control:focus {
+  border-color: #4a90e2 !important;
+  box-shadow: 0 0 0 0.2rem rgba(74, 144, 226, 0.25) !important;
+  transform: translateY(-1px) !important;
+}
+
+.login-form .input-group-text {
+  border-radius: 10px 0 0 10px !important;
+  transition: all 0.3s ease !important;
+  background-color: #f8f9fa !important;
+  border: 1px solid #ced4da !important;
+  border-right: none !important;
+}
+
+.login-form .input-group:focus-within .input-group-text {
+  border-color: #4a90e2 !important;
+  background-color: #e3f2fd !important;
+}
+
+/* Button Styles */
+.btn-primary {
+  background: linear-gradient(to right, #4776E6, #8E54E9) !important;
+  border: none !important;
+  border-radius: 10px !important;
+  transition: all 0.3s ease !important;
+  position: relative !important;
+  overflow: hidden !important;
+}
+
+.btn-primary:hover {
+  transform: translateY(-2px) !important;
+  box-shadow: 0 5px 20px rgba(142, 84, 233, 0.4) !important;
+}
+
+/* Fix for Bootstrap form elements */
+.form-group {
+  margin-bottom: 1.5rem !important;
+}
+
+.form-label {
+  display: block !important;
+  margin-bottom: 0.5rem !important;
+  color: #495057 !important;
+}
+
+.input-group {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  align-items: stretch !important;
+  width: 100% !important;
+}
+
+/* Social Buttons */
+.btn-outline-danger {
+  color: #dc3545 !important;
+  border-color: #dc3545 !important;
+}
+
+.btn-outline-danger:hover {
+  background-color: #dc3545 !important;
+  color: white !important;
+}
+
+.btn-outline-primary {
+  color: #007bff !important;
+  border-color: #007bff !important;
+}
+
+.btn-outline-primary:hover {
+  background-color: #007bff !important;
+  color: white !important;
+}
+
+/* Alert Messages */
+.alert {
+  border-radius: 10px !important;
+  border: none !important;
+  animation: fadeInDown 0.5s ease-out !important;
+}
+
+.alert-success {
+  background: linear-gradient(to right, #34d399, #10b981) !important;
+  color: white !important;
+}
+
+.alert-danger {
+  background: linear-gradient(to right, #f87171, #ef4444) !important;
+  color: white !important;
+}
+
+/* Custom Checkbox */
+.custom-control-input:checked ~ .custom-control-label::before {
+  background: linear-gradient(to right, #4776E6, #8E54E9) !important;
+  border-color: #4776E6 !important;
+}
+
+/* Links */
+a.text-primary {
+  color: #4776E6 !important;
+}
+
+a.text-primary:hover {
+  color: #3558c5 !important;
+  text-decoration: underline !important;
+}
+
+/* Keyframe Animations */
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes bounceIn {
+  0% {
+    opacity: 0;
+    transform: scale(0.3);
+  }
+  50% {
+    opacity: 1;
+    transform: scale(1.05);
+  }
+  70% {
+    transform: scale(0.9);
+  }
+  100% {
+    transform: scale(1);
+  }
+}
+
+@keyframes fadeInDown {
+  from {
+    opacity: 0;
+    transform: translateY(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+  .login-container {
+    padding: 10px !important;
+  }
+  
+  .login-card {
+    border-radius: 15px !important;
+  }
+  
+  .card-body {
+    padding: 1.5rem !important;
+  }
+}
+
+@media (max-width: 576px) {
+  .col-12 {
+    padding: 0 10px !important;
+  }
+}
