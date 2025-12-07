@@ -1,1 +1,139 @@
-<p>recipe-form works!</p>
+<div class="container">
+    <div class="row">
+        <div class="col-sm-12">
+            <div class="card my-4">
+                <div class="card-header">
+                    <h3 class="text-success text-center my-3">Recipe Form</h3>
+                </div>
+                <div class="card-body">
+                    <form [formGroup]="myRecipeDetailsForm" (ngSubmit)="onSubmitRecipeForm()">
+                        <div class="form-row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="recipename">Recipe Name</label>
+                                    <input type="text" class="form-control" id="recipename"
+                                        placeholder="Enter Your Recipe Name...." formControlName="recipename"
+                                        appFocusElement>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row my-3">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="recipeimage">Recipe Image</label>
+                                    <input type="text" class="form-control" id="recipeimage"
+                                        formControlName="recipeimage" placeholder="Enter Your Recipe Image....">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row my-3">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="recipetype">Recipe Type</label>
+                                    <input type="text" class="form-control" id="recipetype" formControlName="recipetype"
+                                        placeholder="Enter Your Recipe Type....">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="recipecuisine">Recipe Cuisine</label>
+                                    <input type="text" class="form-control" id="recipecuisine"
+                                        formControlName="recipecuisine" placeholder="Enter Your Recipe Cuisine....">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row my-3">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="recipeprice">Recipe Price</label>
+                                    <input type="text" class="form-control" id="recipeprice"
+                                        formControlName="recipeprice" placeholder="Enter Your Recipe Price....">
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="col-sm-12">
+                                <div class="form-group">
+                                    <label for="recipeedscription">Recipe Description</label>
+                                    <textarea class="form-control" name="recipeedscription" id="recipeedscription"
+                                        formControlName="recipedescription"
+                                        placeholder="Enter Your Recipe Dscription....."></textarea>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- add ingredient form with array -->
+                        <div class="ingredients-main my-3">
+                            <div class="ingredients-title d-flex justify-content-between">
+                                <h4 class="text-success">Add Ingredients</h4>
+                                <button type="button" class="btn btn-warning" aria-label="addIngredients"
+                                    (click)="onAddIngredient()">Add
+                                    Ingredients</button>
+                            </div>
+
+                            <div class="ingredient-body my-3" formArrayName="recipeIngredients">
+
+                                <div class="form-group row g-2 align-items-center"
+                                    *ngFor="let ingredient of ingredientFormArray.controls;let i = index"
+                                    [formGroupName]="i">
+
+                                    <div class="col">
+                                        <input type="text" class="form-control" name="ingredientname"
+                                            placeholder="Ingredient Name" formControlName="ingredientname">
+                                    </div>
+
+                                    <div class="col">
+                                        <input type="number" class="form-control" name="ingredientquantity"
+                                            placeholder="Ingredient Quantity" formControlName="ingredientquantity">
+                                    </div>
+
+                                    <div class="col">
+                                        <input type="number" class="form-control" name="ingredientprice"
+                                            placeholder="Ingredient Price" formControlName="ingredientprice">
+                                    </div>
+
+                                    <div class="col">
+                                        <input type="text" class="form-control" name="ingredientbrand"
+                                            placeholder="Ingredient Brand" formControlName="ingredientbrand">
+                                    </div>
+
+                                    <div class="col">
+                                        <input type="text" class="form-control" name="ingredientimage"
+                                            placeholder="Ingredient Image" formControlName="ingredientimage">
+                                    </div>
+
+                                    <div class="col-auto">
+                                        <button type="button" class="btn btn-outline-danger"
+                                            (click)="onDeleteIngredient(i)">
+                                            Delete
+                                        </button>
+                                    </div>
+
+                                </div>
+
+                            </div>
+
+                        </div>
+
+
+                        <!-- submint and reset button -->
+                        <div class="MainButton d-flex justify-content-between mt-3">
+                            <button type="submit" class="btn" aria-label="submitbutton" [ngClass]="isRecipebuttonTextChange ? 'btn-outline-secondary' : 'btn-outline-primary'">
+                                {{ isRecipebuttonTextChange ? 'Update' : 'Submit' }}
+                            </button>
+                            <button type="reset" class="btn btn-info" aria-label="resetbutton"
+                                (click)="onResetRecipeForm()">Reset</button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

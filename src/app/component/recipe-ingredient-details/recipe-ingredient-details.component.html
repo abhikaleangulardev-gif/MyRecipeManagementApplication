@@ -1,0 +1,108 @@
+<div class="recipe-container my-5" *ngIf="recipe">
+  <!-- Recipe Header Section -->
+  <div class="recipe-header">
+    <div class="recipe-image-container">
+      <img [src]="recipe.recipeimage" [alt]="recipe.recipename" title="Recipe Image" class="recipe-main-image" >
+      <div class="recipe-badge">
+        <span class="cuisine-badge">{{recipe.recipecuisine}}</span>
+        <span class="type-badge">{{recipe.recipetype}}</span>
+      </div>
+    </div>
+    
+    <div class="recipe-info">
+      <h1 class="recipe-title">{{recipe.recipename}}</h1>
+      <p class="recipe-description">{{recipe.recipedescription}}</p>
+      
+      <div class="price-section">
+        <div class="price-card">
+          <span class="price-label">Recipe Price</span>
+          <span class="recipe-price">₹{{recipe.recipeprice}}</span>
+        </div>
+        
+        <div class="ingredients-total-card">
+          <span class="price-label">Ingredients Total</span>
+          <span class="ingredients-total">₹{{getTotalIngredientsPrice()}}</span>
+        </div>
+        
+        <div class="savings-card" [class.negative]="getSavings() < 0">
+          <span class="price-label">You {{getSavings() >= 0 ? 'Save' : 'Pay Extra'}}</span>
+          <span class="savings-amount">₹{{Math.abs(getSavings())}}</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Ingredients Section -->
+  <div class="ingredients-section">
+    <h2 class="section-title">
+      <i class="material-icons">shopping_basket</i>
+      Required Ingredients
+      <span class="ingredients-count">({{recipe.recipeIngredients?.length || 0}} items)</span>
+    </h2>
+    
+    <div class="ingredients-grid">
+      <div class="ingredient-card" *ngFor="let ingredient of recipe.recipeIngredients">
+        <div class="ingredient-image">
+          <img [src]="ingredient.ingredientimage" [alt]="ingredient.ingredientname" title="ingredientname">
+        </div>
+        <div class="ingredient-details">
+          <h3 class="ingredient-name">{{ingredient.ingredientname}}</h3>
+          <p class="ingredient-brand">Brand: {{ingredient.ingredientbrand}}</p>
+          <div class="ingredient-meta">
+            <span class="ingredient-quantity">
+              <i class="material-icons">scale</i>
+              Quantity: {{ingredient.ingredientquantity}}
+            </span>
+            <span class="ingredient-price">
+              <i class="material-icons">currency_rupee</i>
+              Price: ₹{{ingredient.ingredientprice}}
+            </span>
+            <span class="ingredient-total">
+              <i class="material-icons">calculate</i>
+              Total: ₹{{ingredient.ingredientprice * ingredient.ingredientquantity}}
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action Buttons -->
+  <div class="action-section">
+    <button class="btn btn-primary">
+      <i class="material-icons">shopping_cart</i>
+      Add All Ingredients to Cart
+    </button>
+    <button class="btn btn-secondary">
+      <i class="material-icons">print</i>
+      Print Recipe
+    </button>
+    <button class="btn btn-outline">
+      <i class="material-icons">share</i>
+      Share Recipe
+    </button>
+  </div>
+
+  <!-- Nutrition & Tips Section -->
+  <div class="additional-info">
+    <div class="info-card">
+      <h3><i class="material-icons">restaurant</i> Serving Suggestions</h3>
+      <p>Serve hot with steamed basmati rice, naan bread, or roti. Garnish with fresh coriander leaves and a squeeze of lemon.</p>
+    </div>
+    
+    <div class="info-card">
+      <h3><i class="material-icons">schedule</i> Cooking Time</h3>
+      <p>Prep: 20 mins | Cook: 40 mins | Total: 60 mins</p>
+    </div>
+    
+    <div class="info-card">
+      <h3><i class="material-icons">local_fire_department</i> Nutrition Info</h3>
+      <p>Calories: 350 per serving | Protein: 25g | Carbs: 15g | Fat: 20g</p>
+    </div>
+  </div>
+</div>
+
+<div class="loading" *ngIf="!recipe">
+  <div class="spinner"></div>
+  <p>Loading recipe details...</p>
+</div>

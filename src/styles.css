@@ -1,4 +1,51 @@
-/* You can add global styles to this file, and also import other style files */
+/* Remove the @import lines entirely */
 
-html, body { height: 100%; }
-body { margin: 0; font-family: Roboto, "Helvetica Neue", sans-serif; }
+/* You can keep your global styles */
+html,
+body {
+    height: 100%;
+}
+
+body {
+    margin: 0;
+    font-family: Roboto, "Helvetica Neue", sans-serif;
+}
+
+/* 🟢 SUCCESS MESSAGE CUSTOMIZATION */
+:root {
+    /* Success - Dark Green Background, White Text/Icon */
+    --p-toast-message-success-background: #163b2a !important; 
+    --p-toast-message-success-border-color: #10b981 !important;
+    --p-toast-message-success-text-color: #ffffff !important; 
+    --p-toast-message-success-icon-color: #ffffff !important;
+
+    /* 🔴 ERROR MESSAGE CUSTOMIZATION */
+    --p-toast-message-error-background: #8b0000 !important; /* Dark Red */
+    --p-toast-message-error-border-color: #ff4500 !important;
+    --p-toast-message-error-text-color: #ffffff !important; /* White Text */
+    --p-toast-message-error-icon-color: #ffffff !important; /* White Icon */
+
+    /* 🟠 WARNING MESSAGE CUSTOMIZATION */
+    --p-toast-message-warn-background: #cc8400 !important; /* Dark Orange/Gold */
+    --p-toast-message-warn-border-color: #ffc107 !important;
+    --p-toast-message-warn-text-color: #ffffff !important; /* White Text */
+    --p-toast-message-warn-icon-color: #ffffff !important; /* White Icon */
+}
+
+/* 🟢 SUCCESS CLASS OVERRIDE (Ensures consistency) */
+.p-toast-message.p-toast-message-success {
+    background-color: #5cb089 !important; 
+    color: white !important; 
+}
+
+/* 🔴 ERROR CLASS OVERRIDE */
+.p-toast-message.p-toast-message-error {
+    background-color: #f9a8a8 !important; /* Dark Red */
+    color: white !important; /* White Text */
+}
+
+/* 🟠 WARNING CLASS OVERRIDE */
+.p-toast-message.p-toast-message-warn {
+    background-color: #e3b96b !important; /* Dark Orange/Gold */
+    color: white !important; /* White Text */
+}
