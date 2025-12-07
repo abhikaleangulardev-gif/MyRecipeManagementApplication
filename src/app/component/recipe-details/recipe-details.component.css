@@ -1,0 +1,109 @@
+/* Container */
+.container {
+  margin-top: 40px;
+}
+
+/* CARD */
+.recipe-card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.6rem;
+  background: gainsboro;
+  border-radius: 20px;
+  width: 20%;
+  /* MIN-HEIGHT REDUCED */
+  min-height: 100px; /* Changed from 420px to 400px */
+  height: 100%; /* Added to ensure full column height */
+  padding: 20px 10px;
+  color: #332b2a;
+  transition: transform 300ms ease;
+  overflow: hidden;
+  /* IMPORTANT FIX – keeps image inside */
+}
+
+/* IMAGE INSIDE CARD */
+.recipe-preview {
+  width: 140px;
+  height: 140px;
+  border-radius: 12px;
+  box-shadow: 6px 9px 10px grey;
+}
+
+/* Title */
+.recipe-title {
+  font-size: 20px;
+  font-weight: bold;
+  text-transform: capitalize;
+  text-align: center;
+}
+
+/* Difficulty badge */
+.recipe-level {
+  display: inline-block;
+  background: #fef2ec;
+  color: #e38d5f;
+  font-weight: bold;
+  padding: .4rem 1rem;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+/* Info row */
+.recipe-infos {
+  display: flex;
+  width: 100%;
+  justify-content: space-between;
+  gap: .5rem;
+  font-size: 18px;
+  margin: 15px 0;
+}
+
+.recipe-infos span {
+  display: flex;
+  flex-direction: column;
+  text-align: center;
+  font-weight: bold;
+  color: #d96425;
+}
+
+.recipe-infos span i {
+  width: 50px;
+  height: 30px;
+  font-size: 25px;
+  box-shadow: 3px 4px 2px gray;
+  border-radius: 50px;
+  background-color: #b9aaaa;
+}
+
+
+.recipe-infos p {
+  font-size: 12px;
+  color: #444;
+  margin: 0;
+}
+
+/* Start button */
+.recipe-start {
+  border: none;
+  background: transparent;
+  padding: 10px;
+  text-align: center;
+  width: 100%;
+  font-size: 15px;
+}
+
+/* Action buttons */
+.action-buttons {
+  display: flex;
+  justify-content: space-between;
+  width: 100%;
+  margin-top: auto;
+}
+
+.btn-info,
+.btn-danger {
+  padding: 8px 15px;
+  font-size: 15px;
+}

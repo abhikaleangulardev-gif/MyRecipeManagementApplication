@@ -3,7 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { Country, State } from 'country-state-city';
 import { LoginService } from '../../service/login.service';
 import { Router } from '@angular/router';
-import { ToastrService } from 'ngx-toastr';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-register-pages',
@@ -19,7 +19,7 @@ export class RegisterPagesComponent implements OnInit {
   myRegisterForm!: FormGroup;
   myShowPassword: boolean = false;
 
-  constructor(private fb: FormBuilder,private registerservice:LoginService,private router:Router,private tostrservice:ToastrService) { }
+  constructor(private fb: FormBuilder, private registerservice: LoginService, private router: Router, private messageService: MessageService) { }
 
   ngOnInit(): void {
     this.myCountryList = Country.getAllCountries();
@@ -33,7 +33,7 @@ export class RegisterPagesComponent implements OnInit {
       username: ['', [Validators.required, Validators.minLength(3), Validators.maxLength(20)]],
       emailId: ['', [Validators.required, Validators.email]],
       contactNumber: ['', [Validators.required, Validators.pattern(/^[0-9]{10}$/)]],
-      password: ['',[Validators.required,Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/)]],
+      password: ['', [Validators.required, Validators.pattern(/^(?=.*[a-z])(?=.*[A-Z])(?=.*\d)(?=.*[@$!%*?&]).{8,}$/)]],
       dob: [''],
       gender: ['', Validators.required],
       country: ['', Validators.required],
@@ -47,15 +47,27 @@ export class RegisterPagesComponent implements OnInit {
       console.log(this.myRegisterForm.value);
       const myRegisterPayload = this.myRegisterForm.value;
       this.registerservice.postRegisterData(myRegisterPayload).subscribe({
-        next:(_response:any)=>{
-           console.log(_response);
-           this.tostrservice.success('successsfully Registeration....')
-           setTimeout(()=>{
+        next: (_response: any) => {
+          console.log(_response);
+
+          this.messageService.add({
+            severity: 'success',
+            summary: 'Success',
+            detail: 'User Registration Successfully!'
+          });
+          setTimeout(() => {
             this.router.navigate(['/login'])
-           },500)
+          }, 500)
         },
-        error:(_error:any)=> console.log(_error),
-        complete:()=>console.log('successfully Registeration...')
+        error: (_error: any) => {
+          console.log(_error);
+          this.messageService.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: 'Something went wrong!'
+          });
+        },
+        complete: () => console.log('successfully Registeration...')
       })
     } else {
       this.myRegisterForm.markAllAsTouched();

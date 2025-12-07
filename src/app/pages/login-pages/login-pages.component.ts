@@ -3,6 +3,7 @@ import { FormBuilder, FormGroup, Validators } from '@angular/forms';
 import { LoginService } from '../../service/login.service';
 import { Register } from '../../interface/register';
 import { Router } from '@angular/router';
+import { MessageService } from 'primeng/api';
 
 @Component({
   selector: 'app-login-pages',
@@ -13,7 +14,7 @@ import { Router } from '@angular/router';
 export class LoginPagesComponent implements OnInit {
   myLoginForm!: FormGroup;
   myShowPassword: boolean = false;
-  constructor(private fb: FormBuilder, private loginservice: LoginService,private router:Router) { }
+  constructor(private fb: FormBuilder, private loginservice: LoginService, private router: Router, private messageservice: MessageService) { }
 
   ngOnInit(): void {
     this.initialLoginForm();
@@ -33,16 +34,30 @@ export class LoginPagesComponent implements OnInit {
     const myLoginPayload = this.myLoginForm.value;
     this.loginservice.getRegisterData(myLoginPayload).subscribe({
       next: (_user: Register) => {
+
         if (_user) {
-          setTimeout(()=>{
+          setTimeout(() => {
+            this.messageservice.add({
+              severity: 'success',
+              summary: 'Success',
+              detail: `User ${_user.username} Successfully Login!`,
+            })
             this.router.navigate(['/recipe-form']);
-          },700)
+          }, 700)
         } else {
-          alert('Invalid email or password');
+          this.messageservice.add({
+            severity: 'error',
+            summary: 'Error',
+            detail: 'Invalid email or password!',
+          })
         }
       },
       error: (_error: any) => {
-        console.log(_error);
+        this.messageservice.add({
+          severity: 'error',
+          summary: 'Error',
+          detail: `${_error}`,
+        })
       },
       complete: () => {
         console.log('successfully login....');

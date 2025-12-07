@@ -1,1 +1,40 @@
-<p>recipe-details works!</p>
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-sm-6 col-md-4 col-lg-3 mb-4" *ngFor="let recipe of myRecipeInformation; let i = index">
+
+            <div class="recipe-card w-100">
+                <img class="recipe-preview" [src]="recipe.recipeimage" alt="recipe" />
+                <strong class="recipe-title">{{ recipe.recipename }}</strong>
+
+                <button type="button" class="btn" (click)="onDisplayIngredient(recipe)">
+                    <span class="recipe-level">Ingredient</span>
+                </button>
+
+                <div class="recipe-infos">
+                    <span>{{recipe.recipetype}}<p>Type</p></span>
+                    <span [ngStyle]="{'color': recipe.recipecuisine.toLowerCase() === 'veg' ? '#1b941b' : '#e92323'}">
+                        <i class="fa-solid fa-bowl-food" *ngIf="recipe.recipecuisine.toLowerCase() === 'veg'"></i>
+                        <i class="fa-solid fa-fish" *ngIf="recipe.recipecuisine.toLowerCase() === 'non-veg'"></i>
+                    </span>
+
+                    <span>{{recipe.recipeprice | currency:'INR'}}<p>Price</p></span>
+                </div>
+
+                <button class="recipe-start">
+                    {{ recipe.recipedescription | shortDescription }}
+                </button>
+
+                <div class="action-buttons">
+                    <button class="btn btn-info" (click)="onUpdateRecipeDetails(recipe)">
+                        <i class="fa-solid fa-pen"></i> Edit
+                    </button>
+
+                    <button class="btn btn-danger" (click)="onDeleteRecipeDetails(recipe)">
+                        <i class="fa-solid fa-trash"></i> Delete
+                    </button>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
